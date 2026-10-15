@@ -1,0 +1,16 @@
+TC_ID,Area,Technique,Scenario,Expected_Result,Status
+SHIP-01,Container ID,Positive,Valid ISO ID MSCU1234567,Normalized and accepted,Pass
+SHIP-02,Container ID,Positive,Lowercase with spaces " mscu1234567 ",Trimmed and uppercased to MSCU1234567,Pass
+SHIP-03,Container ID,Boundary,10-char container ID MSCU123456,Rejected INVALID_CONTAINER_ID,Pass
+SHIP-04,Container ID,Boundary,12-char container ID MSCU12345678,Rejected INVALID_CONTAINER_ID,Pass
+SHIP-05,Container ID,Negative,Numeric prefix 12345678901,Rejected INVALID_CONTAINER_ID,Pass
+SHIP-06,Bill of Lading,Positive,Valid B/L MSCUBL908172,Accepted and tracked,Pass
+SHIP-07,Bill of Lading,Negative,Empty or XSS payload <script>,Rejected INVALID_BL_NUMBER,Pass
+SHIP-08,State Machine,Positive,Forward progression BOOKED -> LOADED -> DISCHARGED,Updated cleanly,Pass
+SHIP-09,State Machine,Negative,Out-of-order LOADED after DISCHARGED,Rejected OUT_OF_ORDER_MILESTONE,Pass
+SHIP-10,Idempotency,Functional,Duplicate EDI event_id replay,Ignored without duplicate timeline entry,Pass
+SHIP-11,Customs Hold,Functional,CUSTOMS_HOLD sets hold=True then CUSTOMS_CLEARED resets,Hold cleared cleanly,Pass
+SHIP-12,Timezone ETA,Functional,UTC+8 departure to UTC+5:30 arrival duration,Exact positive transit hours in UTC,Pass
+SHIP-13,Demurrage SLA,Boundary,4.9 days at port (within 5-day free time),Status ON_TIME,Pass
+SHIP-14,Demurrage SLA,Boundary,Exact 5.0 days at port,Status ON_TIME (grace boundary),Pass
+SHIP-15,Demurrage SLA,Boundary,5.1 days at port without gate-out,Status DEMURRAGE_RISK,Pass
